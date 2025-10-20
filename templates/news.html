@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข่าววันนี้</title>
+  <style>
+    body {
+      font-family: 'Prompt', 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #222;
+      margin: 0;
+    }
+
+    .news-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      width: 320px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px 20px;
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: #555;
+      height: 60px;
+      overflow: hidden;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📰 ข่าววันนี้ (อัปเดตอัตโนมัติ)</h1>
+  </header>
+
+  <main class="news-container">
+    {% for a in articles %}
+    <a class="card" href="{{ a.url }}" target="_blank">
+      <img src="{{ a.urlToImage|default:'https://via.placeholder.com/320x180?text=No+Image' }}" alt="">
+      <div class="card-content">
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.description|default:"ไม่มีรายละเอียดเพิ่มเติม" }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p>ไม่พบข่าวในขณะนี้</p>
+    {% endfor %}
+  </main>
+
+  <footer>
+    แหล่งข่าวจาก <a href="https://newsapi.org" target="_blank">NewsAPI</a>
+  </footer>
+</body>
+</html>
